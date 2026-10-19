@@ -30,5 +30,10 @@ test_that("global test", {
   expect_equal(SR_view(df, n = 3, verbose = FALSE), df_clean)
 })
 
+test_that("IDs beyond integer range are masked, not NA", {
+  big <- data.frame(GP_ID = c(12345678901, 123456))
+  expect_equal(SR_view(big, verbose = FALSE)$GP_ID, c(10000000001, 100006))
+})
+
 rm(df, df_clean)
 

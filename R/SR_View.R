@@ -41,12 +41,12 @@ SR_view <- function(df, n = 5, verbose = TRUE,
   mask_number_digits <- function(v) {
     # Keep first & last digit, zero out middle; keep numeric type
     if (!length(v)) return(v)
-    vx <- as.integer(round(v))
+    vx <- round(v) # no as.integer: IDs > .Machine$integer.max would become NA
     res <- vx
-    ok <- !is.na(vx)
+    ok <- is.finite(vx)
     if (!any(ok)) return(res)
     absx <- abs(vx[ok])
-    nd <- nchar(as.character(absx))
+    nd <- nchar(sprintf("%.0f", absx)) # as.character() gives "1e+05" for 100000
     do <- nd >= 3L # only if there are middle digits
     if (any(do)) {
       a <- absx[do]
