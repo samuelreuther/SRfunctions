@@ -4,23 +4,30 @@
 \alias{SR_clean_sandbox}
 \title{Clean sandbox directory}
 \usage{
-SR_clean_sandbox(path = "/home/sandbox/sandbox")
+SR_clean_sandbox(path = "/home/sandbox/sandbox", dry = FALSE)
 }
 \arguments{
 \item{path}{character: path to the sandbox root directory}
+
+\item{dry}{logical: if TRUE, only list the artifacts and remove nothing}
 }
 \value{
-invisible character vector of removed paths
+invisible character vector of removed paths (found paths if dry = TRUE)
 }
 \description{
 Removes common R/Python build artifacts from a directory and its
 subdirectories: \code{Rplots.pdf}, \code{hs_err_pid*.log}, and
 \code{.ipynb_checkpoints} folders. Writes a timestamp to
-\code{<path>/Functions/.last_cleanup.rds} after a successful run.
+\code{<path>/Functions/.last_cleanup.rds} after a successful run
+(not for \code{dry = TRUE}).
+}
+\details{
+On Linux the search uses \code{find}, because \code{fs::dir_ls(recurse = TRUE)}
+segfaults on HAP (fs 2.1.0).
 }
 \examples{
 \dontrun{
-SR_clean_sandbox(path = "/home/sandbox/sandbox")
+SR_clean_sandbox(path = "/home/sandbox/sandbox", dry = TRUE)
 }
 
 }
