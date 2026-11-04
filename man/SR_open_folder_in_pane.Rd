@@ -22,6 +22,11 @@ focuses the Explorer and opens the first file of the folder, so the
 Explorer reveals the folder. This works only for folders inside the current
 workspace. For empty folders or folders outside the workspace, the
 function only focuses the Explorer.
+
+In JupyterLab (R kernel via IRkernel) the function shows a button. A click
+on it moves the file browser to the folder. The folder must be inside the
+root of the Jupyter server, and \code{jupyter} must be on the PATH. In
+other environments only a message with the path is shown.
 }
 \examples{
 \dontrun{

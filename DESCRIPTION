@@ -11,11 +11,12 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 Suggests: 
-    testthat (>= 2.1.0),
+    testthat (>= 3.1.7),
     spelling,
     knitr,
     rmarkdown,
-    writexl
+    writexl,
+    IRdisplay
 Language: en-US
 Imports: 
     dplyr,
@@ -41,4 +42,4 @@ Imports:
     readxl,
     compare
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1
